@@ -7,6 +7,7 @@
 <p align="center">
   Real-time fractal explorer for the browser: WebGPU with a WebGL2 fallback, plus a MIND reference kernel with known-answer checks.
 </p>
+<p align="center">Developed by STARGA, Inc. (<a href="https://star.ga">https://star.ga</a>)</p>
 
 <p align="center">
   <a href="https://mindlang.dev/demo/fractal/"><img alt="Live demo" src="https://img.shields.io/badge/Demo-Live-brightgreen"></a>
