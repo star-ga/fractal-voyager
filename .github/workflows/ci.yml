@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  MIND_VERSION: v0.10.4
+  MIND_VERSION: v0.10.6
   NAGA_VERSION: 30.0.1
 
 jobs:
@@ -40,9 +40,8 @@ jobs:
       - name: Check (format, lint, types)
         run: mindc check src/main.mind
 
-      # `mindc run` needs the licensed MIND CPU runtime, which the public
-      # mindc release does not include. Build from mindc's MLIR output with
-      # LLVM 20 instead and run the same known-answer checks.
+      # Builds from mindc's MLIR output with LLVM 20 and runs the
+      # known-answer checks.
       - name: Build and run known-answer checks
         run: scripts/run-checks.sh
 

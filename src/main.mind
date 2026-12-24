@@ -8,8 +8,9 @@
 //   - the O(1) main-cardioid / period-2-bulb test used to skip interior points
 //   - the colour palettes that need no transcendental functions
 //
-// The program is its own test: `mindc run` executes a set of known-answer
-// checks and the process exit code is the number of failed checks (0 = pass).
+// The program is its own test: `mindc run --backend mlir` executes a set of
+// known-answer checks and the process exit code is the number of failed checks
+// (0 = pass).
 // The expected values were produced by an independent IEEE-754 double
 // precision implementation of the same definitions.
 //
@@ -19,12 +20,13 @@
 // (periodicity check); that shortcut only fires for points that never escape,
 // so it does not change any escape count and is not reproduced here.
 //
-// deferred: single file because mindc 0.10.2 cannot carry an f64 across a
-// module boundary (an imported f64 signature miscompiles) - upgrade path: split
-// into complex/fractal/color modules once a released mindc fixes that.
+// deferred: single file because scripts/run-checks.sh compiles this file alone,
+// so an import does not link there - upgrade path: build the project with
+// `mindc build`, where mindc 0.10.6 carries an f64 across a module boundary,
+// then split into complex/fractal/color modules.
 // deferred: the smooth (fractional) iteration count and the Neon, Psychedelic,
 // Plasma and Galaxy palettes need log/sin, which live in std.detmath and hit
-// the same cross-module limit - upgrade path: `import std.detmath;` then port
+// the same single-file limit - upgrade path: `import std.detmath;` then port
 // them from the shader's getColor().
 //
 // Author: STARGA Inc. <noreply@star.ga>

@@ -1,13 +1,10 @@
 #!/usr/bin/env bash
 # Builds src/main.mind with the public mindc release and runs its known-answer
-# checks, without the licensed MIND CPU runtime.
+# checks.
 #
-# `mindc run` links the compiled kernel against the MIND CPU runtime, which the
-# public mindc release does not ship ("MIND runtime not found for backend
-# 'cpu'"). The kernel itself only needs two output helpers from that runtime
-# (printI64, printNewline), so this script takes the compiler's own MLIR
-# output, lowers it with the stock LLVM toolchain, links it against a tiny
-# shim for those two helpers and runs it.
+# The kernel needs only two output helpers (printI64, printNewline), so this
+# script takes the compiler's own MLIR output, lowers it with the stock LLVM
+# toolchain, links it against a tiny shim for those two helpers and runs it.
 #
 # Requires mindc, mlir-opt, mlir-translate and clang on PATH (CI uses LLVM 20).
 #
