@@ -29,7 +29,7 @@ It has two parts:
 ## Status
 
 - The web explorer runs from this repository as-is; no build step.
-- The MIND reference compiles with the released `mindc` v0.10.8 and passes its checks. `scripts/run-checks.sh` builds the kernel from `mindc`'s MLIR output with a stock LLVM toolchain, and that is what CI runs; `mindc run --backend mlir` builds and runs the same checks.
+- The MIND reference compiles with the released `mindc` v0.10.9 and passes its checks. `scripts/run-checks.sh` builds the kernel from `mindc`'s MLIR output with a stock LLVM toolchain, and that is what CI runs; `mindc run --backend mlir` builds and runs the same checks.
 - The shaders are written by hand. The public `mindc` release does not generate WGSL or GLSL; the MIND kernel is a checked reference for the shader maths, not their source.
 - CI compiles and runs the MIND checks and validates every shader (WGSL with naga, GLSL with glslang).
 
